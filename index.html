@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glow Life Planner</title>
+<meta name="description" content="A dreamy planner for your day, week, habits and work projects. Now on the App Store.">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: soft, dreamy, confident — a planner at golden hour
+   IDEA: the app's own desert-dusk sky, with the planner floating in it like a glowing object
+   PICTURE: three real phone screens fanned over the dunes, lit by the pink orb
+   COLOUR/TYPE: plum dusk ground, rose glow accent, lavender support; Manrope 800 lowercase like the app
+   LAYOUT: full-bleed sky hero, alternating screen + copy rows, then pricing, support, privacy */
+:root{color-scheme:dark;--bg:#2a1d27;--plum:#6a3e50;--pink:#ffcade;--lav:#d4d3ff;--peach:#ffe0c2;--ink:#fff;--ink2:rgba(255,255,255,.78);--ink3:rgba(255,255,255,.56);--line:rgba(255,255,255,.22);--glow:0 0 18px rgba(255,186,214,.85),0 0 46px rgba(255,170,205,.45)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,-apple-system,sans-serif;overflow-x:clip}
+a{color:var(--pink)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);background:rgba(42,29,39,.55);border-bottom:1px solid rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:#fff;text-decoration:none;letter-spacing:-.01em}
+.brand img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 16px rgba(255,190,216,.5)}
+.links{margin-left:auto;display:flex;gap:22px;flex-wrap:wrap}
+.links a{color:var(--ink2);text-decoration:none;font-weight:700;font-size:15px}
+.links a:hover{color:#fff}
+@media(max-width:620px){.links{display:none}}
+
+.hero{position:relative;overflow:hidden;min-height:min(900px,100vh);display:flex;align-items:center}
+.hero .scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,29,39,.15),rgba(42,29,39,0) 40%,rgba(42,29,39,.9) 100%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding-top:60px;padding-bottom:80px;width:100%}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;color:var(--plum);background:var(--pink);border-radius:999px;padding:7px 14px;box-shadow:var(--glow)}
+h1{font-size:clamp(42px,6.2vw,76px);line-height:1.02;letter-spacing:-.035em;margin:22px 0 18px;font-weight:800;text-wrap:balance;text-shadow:0 4px 30px rgba(40,20,35,.4)}
+h1 span{color:var(--pink)}
+.lede{font-size:clamp(17px,1.6vw,20px);color:var(--ink2);max-width:30em;margin:0 0 28px;font-weight:600}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.store{display:inline-flex;align-items:center;gap:10px;background:#0d0a0c;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:10px 18px;text-decoration:none;min-height:52px}
+.store svg{width:24px;height:24px}
+.store small{display:block;font-size:11px;font-weight:600;color:var(--ink2);line-height:1.1}
+.store b{display:block;font-size:18px;line-height:1.1}
+.ghost{color:#fff;font-weight:800;text-decoration:none;padding:14px 6px}
+.phones{position:relative;height:clamp(420px,52vw,640px)}
+.phone{position:absolute;width:clamp(170px,19vw,250px);aspect-ratio:390/844;border-radius:38px;padding:8px;background:#151015;box-shadow:0 30px 70px rgba(20,8,16,.6),0 0 0 2px rgba(255,255,255,.18),0 0 60px rgba(255,190,216,.25)}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:31px;display:block}
+.phone.a{left:50%;top:0;transform:translateX(-50%);z-index:3}
+.phone.b{left:4%;top:12%;transform:rotate(-8deg);z-index:2;opacity:.95}
+.phone.c{right:4%;top:12%;transform:rotate(8deg);z-index:2;opacity:.95}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);text-align:center}.lede{margin-left:auto;margin-right:auto}.ctas{justify-content:center}.phones{height:clamp(380px,100vw,520px)}.phone{width:clamp(150px,40vw,220px)}}
+
+section{padding:clamp(56px,8vw,110px) 0}
+h2{font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.03em;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h3{font-size:24px;line-height:1.15;margin:0 0 10px;font-weight:800;letter-spacing:-.02em}
+.sub{color:var(--ink2);font-size:18px;max-width:36em;margin:0;font-weight:600}
+.row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center;margin-top:clamp(50px,7vw,90px)}
+.row.flip .shot{order:2}
+.shot{display:flex;justify-content:center;position:relative}
+.shot::before{content:'';position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,190,216,.45),rgba(255,190,216,0) 70%);top:10%}
+.shot .phone{position:relative;width:min(290px,70vw)}
+.tag{display:inline-block;font-size:13px;font-weight:800;color:var(--plum);background:var(--lav);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.tag.p{background:var(--pink)}.tag.o{background:var(--peach)}
+.row p{color:var(--ink2);margin:0 0 14px;font-weight:600}
+.row ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.row li{display:flex;gap:10px;color:var(--ink2);font-weight:600}
+.row li::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink);margin-top:9px;flex:none}
+@media(max-width:860px){.row{grid-template-columns:minmax(0,1fr)}.row.flip .shot{order:0}}
+
+.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(50px,7vw,80px)}
+.mini{border-radius:26px;padding:24px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(60,42,52,.35));border:1px solid var(--line)}
+.mini i{display:block;width:12px;height:12px;border-radius:50%;margin-bottom:14px}
+.mini p{margin:0;color:var(--ink2);font-weight:600;font-size:16px}
+@media(max-width:860px){.minis{grid-template-columns:minmax(0,1fr)}}
+
+.band{background:linear-gradient(180deg,#2a1d27,#3a2836 50%,#2a1d27)}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px;max-width:820px}
+.plan{border-radius:28px;padding:30px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
+.plan.hi{background:linear-gradient(160deg,rgba(255,202,222,.28),rgba(106,62,80,.4));border-color:#fff;box-shadow:0 0 50px rgba(255,190,216,.25)}
+.price{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1;margin:6px 0 4px}
+.price small{font-size:16px;color:var(--ink2);font-weight:700;letter-spacing:0}
+.plan p{color:var(--ink2);margin:10px 0 0;font-weight:600}
+@media(max-width:620px){.plans{grid-template-columns:minmax(0,1fr)}}
+
+.support{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.card{border-radius:28px;padding:28px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
+.card p{color:var(--ink2);margin:0 0 12px;font-weight:600}
+.mail{display:inline-flex;align-items:center;gap:10px;background:var(--pink);color:var(--plum);font-weight:800;border-radius:14px;padding:13px 20px;text-decoration:none;box-shadow:var(--glow);margin:6px 0 8px;min-height:48px}
+details{border-top:1px solid var(--line);padding:14px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:800;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:'+';color:var(--pink);font-size:22px;line-height:1}
+details[open] summary::after{content:'–'}
+details p{color:var(--ink2);margin:10px 0 0;font-weight:600}
+@media(max-width:860px){.support{grid-template-columns:minmax(0,1fr)}}
+
+.privacy>*{max-width:760px}
+.privacy h2+p{margin-top:0}
+.privacy h2 ~ h2{font-size:22px;margin:30px 0 6px;letter-spacing:-.01em}
+.privacy p{color:var(--ink2);margin:0 0 12px}
+footer{padding:40px 0 60px;color:var(--ink3);font-size:14px;border-top:1px solid rgba(255,255,255,.08)}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--ink2);text-decoration:none;font-weight:700}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:8px}
+@media(prefers-reduced-motion:no-preference){.phone.a{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateX(-50%) translateY(-10px)}}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="#top"><img src="icon.png" alt="">Glow Life Planner</a>
+<div class="links"><a href="#features">features</a><a href="#pricing">pricing</a><a href="#support">support</a><a href="#privacy">privacy</a></div></div></nav>
+
+<header class="hero" id="top">
+<svg class="scene" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d7388"></stop><stop offset=".35" stop-color="#9d8b9e"></stop><stop offset=".55" stop-color="#c9a5ae"></stop><stop offset=".62" stop-color="#d9b0b2"></stop></linearGradient><linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a58d8e"></stop><stop offset="1" stop-color="#8a7274"></stop></linearGradient><linearGradient id="d2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a8182"></stop><stop offset="1" stop-color="#6f5a5d"></stop></linearGradient><linearGradient id="d3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a7072"></stop><stop offset="1" stop-color="#4f3f43"></stop></linearGradient><linearGradient id="rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a6266"></stop><stop offset=".55" stop-color="#55434a"></stop><stop offset="1" stop-color="#3c2f35"></stop></linearGradient><radialGradient id="chrome" cx=".34" cy=".3" r=".75"><stop offset="0" stop-color="#fff"></stop><stop offset=".12" stop-color="#efe3e8"></stop><stop offset=".4" stop-color="#8d7d84"></stop><stop offset=".62" stop-color="#2a2226"></stop><stop offset=".82" stop-color="#7c6870"></stop><stop offset="1" stop-color="#e2c3cd"></stop></radialGradient><radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd3e4" stop-opacity=".95"></stop><stop offset=".45" stop-color="#ffc0d8" stop-opacity=".45"></stop><stop offset="1" stop-color="#ffc0d8" stop-opacity="0"></stop></radialGradient><radialGradient id="orb" cx=".42" cy=".35" r=".7"><stop offset="0" stop-color="#fff2f7"></stop><stop offset=".55" stop-color="#ffcade"></stop><stop offset="1" stop-color="#f3a9c6"></stop></radialGradient><radialGradient id="shade" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2a1f24" stop-opacity=".45"></stop><stop offset="1" stop-color="#2a1f24" stop-opacity="0"></stop></radialGradient><filter id="soft" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="22"></feGaussianBlur></filter><filter id="haze"><feGaussianBlur stdDeviation="6"></feGaussianBlur></filter></defs><rect width="1440" height="1000" fill="url(#sky)"></rect><g filter="url(#soft)" opacity=".75"><ellipse cx="380" cy="300" rx="320" ry="40" fill="#e9c4cc"></ellipse><ellipse cx="1080" cy="250" rx="380" ry="46" fill="#dcb6c3"></ellipse><ellipse cx="760" cy="420" rx="520" ry="34" fill="#f1c8c8"></ellipse></g><path d="M0 600 L120 560 L230 585 L340 540 L470 590 L600 570 L760 600 L900 560 L1040 590 L1180 550 L1320 585 L1440 560 L1440 640 L0 640Z" fill="#8f7a86" opacity=".55" filter="url(#haze)"></path><path d="M150 640 C170 560 210 520 240 515 C262 470 300 460 320 492 C350 500 372 545 390 640Z" fill="url(#rock)"></path><path d="M1060 640 C1080 590 1120 560 1150 545 C1170 505 1215 500 1240 530 C1275 540 1300 590 1320 640Z" fill="url(#rock)"></path><path d="M0 630 C200 600 380 640 560 620 C760 598 960 640 1160 612 C1300 594 1380 610 1440 604 L1440 1000 L0 1000Z" fill="url(#d1)"></path><path d="M0 720 C180 690 360 740 600 705 C820 672 1000 720 1220 700 C1330 690 1400 700 1440 696 L1440 1000 L0 1000Z" fill="url(#d2)"></path><path d="M0 700 C120 696 220 712 330 726" stroke="#c8aeab" stroke-width="2" fill="none" opacity=".35"></path><path d="M620 760 C700 740 820 744 900 760 C960 772 1000 800 1060 800 C1150 800 1250 770 1440 790 L1440 1000 L0 1000 L0 830 C180 800 380 790 620 760Z" fill="url(#d3)"></path><path d="M960 610 C990 580 1030 575 1050 600 L1055 640 L950 640Z" fill="#6a565b"></path><path d="M720 780 C760 742 830 735 870 772 C880 790 860 800 820 800 C780 800 735 800 720 780Z" fill="#6e5559"></path><ellipse cx="560" cy="905" rx="120" ry="22" fill="url(#shade)"></ellipse><circle cx="560" cy="840" r="74" fill="url(#chrome)"></circle><ellipse cx="535" cy="805" rx="18" ry="10" fill="#fff" opacity=".7"></ellipse><ellipse cx="930" cy="830" rx="190" ry="90" fill="url(#glow)"></ellipse><path d="M850 838 A80 80 0 0 1 1010 838 Z" fill="url(#orb)"></path><ellipse cx="930" cy="838" rx="84" ry="10" fill="#ffd9e8" opacity=".55" filter="url(#haze)"></ellipse><ellipse cx="1210" cy="700" rx="70" ry="40" fill="url(#glow)" opacity=".7"></ellipse><path d="M1178 708 A32 32 0 0 1 1242 708 Z" fill="url(#orb)" opacity=".9"></path><g stroke="#e9dcd6" stroke-width="2" stroke-linecap="round" fill="none" opacity=".55"><path d="M330 890 q-6 -40 -2 -70 M345 890 q4 -46 18 -78 M318 892 q-16 -30 -26 -50 M360 892 q14 -24 30 -40"></path><path d="M700 880 q-4 -30 2 -54 M712 882 q8 -28 20 -46 M690 884 q-12 -20 -22 -34"></path><path d="M1120 900 q-6 -36 0 -64 M1134 900 q8 -40 22 -66 M1106 902 q-14 -26 -26 -44"></path></g><g fill="#f7efea" opacity=".75"><circle cx="328" cy="818" r="5"></circle><circle cx="364" cy="812" r="5"></circle><circle cx="292" cy="840" r="4"></circle><circle cx="702" cy="824" r="4"></circle><circle cx="732" cy="834" r="4"></circle><circle cx="1120" cy="834" r="5"></circle><circle cx="1156" cy="832" r="4"></circle></g><rect width="1440" height="1000" fill="#2a1d24" opacity=".14"></rect></svg>
+<div class="shade"></div>
+<div class="wrap">
+ <div>
+  <span class="eyebrow">✿ now on the App Store</span>
+  <h1>plan your life in a <span>softer light</span></h1>
+  <p class="lede">Your day, week, calendar and habits in one dreamy planner. Type plans the way you'd say them, and flip to work mode when it's time to focus.</p>
+  <div class="ctas">
+   <a class="store" href="https://apps.apple.com/us/app/glow-life-planner/id6842221959" aria-label="Download on the App Store"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.2 5.6c.6-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+   <a class="ghost" href="#features">see what's inside →</a>
+  </div>
+ </div>
+ <div class="phones" aria-hidden="true">
+  <div class="phone b"><img src="s-week.jpg" alt=""></div>
+  <div class="phone c"><img src="s-habits.jpg" alt=""></div>
+  <div class="phone a"><img src="s-home.jpg" alt=""></div>
+ </div>
+</div>
+</header>
+
+<section id="features"><div class="wrap">
+ <h2>everything you plan, in one glow</h2>
+ <p class="sub">Glow Life Planner keeps your whole life in one place without the clutter. It's free, and everything stays on your phone.</p>
+
+ <div class="row">
+  <div class="shot"><div class="phone"><img src="s-day.jpg" alt="Day tab showing a timeline of the day"></div></div>
+  <div><span class="tag p">day</span><h3>your whole day on one timeline</h3>
+   <p>See every event and to-do laid out hour by hour, sized by how long it lasts, with a glowing line for right now.</p>
+   <ul><li>Tap any hour to add something at that time</li><li>Tick off today's habits right from the timeline</li><li>Tap anything to change its name, date, start or end time</li></ul></div>
+ </div>
+
+ <div class="row flip">
+  <div class="shot"><div class="phone"><img src="s-week.jpg" alt="Week to-do list"></div></div>
+  <div><span class="tag">week</span><h3>type it like you'd text it</h3>
+   <p>Write "tomorrow 3pm dentist" or "every friday take out trash" and it works out the day, time and repeats for you.</p>
+   <ul><li>Week to-dos split into work and the rest of life</li><li>Checklists inside any to-do</li><li>Push unfinished items to next week in one tap</li></ul></div>
+ </div>
+
+ <div class="row">
+  <div class="shot"><div class="phone"><img src="s-habits.jpg" alt="Habit tracker"></div></div>
+  <div><span class="tag o">habits</span><h3>tick it off, keep the streak</h3>
+   <p>Build habits every day or a few times a week, watch your streaks grow, and get a gentle daily reminder if you want one.</p>
+   <ul><li>Daily or 1–6 times a week goals</li><li>Streaks that count days or weeks</li><li>Optional reminder for each habit</li></ul></div>
+ </div>
+
+ <div class="minis">
+  <div class="mini"><i style="background:#d4d3ff;box-shadow:0 0 12px #d4d3ff"></i><h3>work mode + projects</h3><p>One switch shows only work. Projects keep their own tasks, progress bars and due dates.</p></div>
+  <div class="mini"><i style="background:#ffcade;box-shadow:0 0 12px #ffcade"></i><h3>calendar & outlook</h3><p>A month at a glance with your big-picture goals for that month underneath.</p></div>
+  <div class="mini"><i style="background:#ffe0c2;box-shadow:0 0 12px #ffe0c2"></i><h3>your tags, your colors</h3><p>Rename, recolor or add tags like school or health, and type #tag to use them.</p></div>
+ </div>
+</div></section>
+
+<section class="band" id="pricing"><div class="wrap">
+ <h2>free to use, forever</h2>
+ <p class="sub">Every feature is free. A small banner ad keeps the lights on, and you can turn it off for good with one purchase.</p>
+ <div class="plans">
+  <div class="plan"><h3>free</h3><div class="price">$0</div><p>All features, with a small banner ad at the bottom of the screen.</p></div>
+  <div class="plan hi"><h3>remove ads</h3><div class="price">$1.99 <small>one time</small></div><p>No more ads, ever, on every iPhone signed in to your Apple ID. No subscription.</p></div>
+ </div>
+</div></section>
+
+<section id="support"><div class="wrap support">
+ <div><h2>support</h2><p class="sub">Questions, bugs or ideas? I read every email.</p>
+  <div class="card" style="margin-top:24px"><p>Email me and I'll get back to you as soon as I can.</p>
+   <a class="mail" href="mailto:lyndsey.crowe@gmail.com">✉ lyndsey.crowe@gmail.com</a>
+   <p style="margin:0;font-size:14px;color:var(--ink3)">lyndsey.crowe@gmail.com</p></div></div>
+ <div>
+  <details open><summary>I paid to remove ads but they came back</summary><p>Open Settings (⚙) in the app and tap <b>restore purchases</b>. Use the same Apple ID you bought with.</p></details>
+  <details><summary>Where is my data stored?</summary><p>Only on your phone. Nothing you type is sent to us, so deleting the app deletes your data.</p></details>
+  <details><summary>How do I get reminders?</summary><p>Go to Settings (⚙) → reminders → on. Any to-do or event with a time will notify you, and habits can have their own daily reminder.</p></details>
+  <details><summary>I have a code from a friend</summary><p>Open Settings (⚙) and tap <b>have a code?</b>, then type it in. Ads are removed just like a purchase.</p></details>
+  <details><summary>How does work mode work?</summary><p>Tap <b>work</b> above the tabs. You'll only see items tagged work, and the habits tab becomes projects.</p></details>
+ </div>
+</div></section>
+
+<section class="band" id="privacy"><div class="wrap privacy">
+ <h2>privacy policy</h2>
+
+<p><em>Last updated: December 2, 2026</em></p>
+
+<p>Glow Life Planner ("the app") is made by Lyndsey Crowe ("we"). This page explains what information the app uses.</p>
+
+<h2>Your planner data</h2>
+<p>Everything you type into the app (to-dos, events, notes, projects, habits and tags) is saved only on your device. We don't have servers that receive it, and we can't see it. If you delete the app, this data is deleted too.</p>
+
+<h2>Advertising</h2>
+<p>The free version shows ads served by Google AdMob. To show and measure ads, Google may collect your device's advertising identifier, IP address, and general information about your device and how ads are shown. If you allow tracking when the app asks, ads may be personalized. If you don't, you'll still see ads, but they won't be personalized. You can change this anytime in iPhone Settings → Privacy &amp; Security → Tracking. Google's privacy policy: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>.</p>
+
+<h2>Purchases</h2>
+<p>The "Remove Ads" purchase is handled entirely by Apple. We don't receive your payment details. Once you buy it, no ads are shown and no ad data is collected.</p>
+
+<h2>Notifications</h2>
+<p>If you turn on reminders, the app schedules notifications on your device. Nothing is sent to us.</p>
+
+<h2>Children</h2>
+<p>The app is not directed at children under 13.</p>
+
+<h2>Contact</h2>
+<p>Questions? Email <a href="mailto:lyndsey.crowe@gmail.com">lyndsey.crowe@gmail.com</a>.</p>
+
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Lyndsey Crowe</span><a href="#support">support</a><a href="#privacy">privacy policy</a><a href="mailto:lyndsey.crowe@gmail.com">contact</a></div></footer>
+</body>
+</html>
